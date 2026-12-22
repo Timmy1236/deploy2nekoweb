@@ -3,13 +3,19 @@
   "module": "index.js",
   "type": "module",
   "version": "1.0.0",
+  "packageManager": "bun@1.5.0",
+  "engines": {
+    "node": ">=24",
+    "bun": ">=1.5.0"
+  },
   "devDependencies": {
-    "@types/bun": "^1.1.6"
+    "@types/bun": "^1.5.0",
+    "typescript": "^7.1.2"
   },
   "peerDependencies": {
-    "typescript": "^5.0.0"
+    "typescript": "^7.1.2"
   },
   "dependencies": {
-    "zip-a-folder": "^3.1.7"
+    "zip-a-folder": "7.4.1"
   }
 }
