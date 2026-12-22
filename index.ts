@@ -10,7 +10,10 @@ let {
   D2N_NW_API_KEY,
   D2N_NW_DOMAIN,
   D2N_DIRECTORY,
+  D2N_CLEAN_INSTALL,
 } = process.env;
+
+const cleanInstall = D2N_CLEAN_INSTALL?.trim().toLowerCase() === 'true'; // No soportan types. good.
 
 /**
  * Valida las opciones obligatorias.
@@ -132,6 +135,14 @@ const uploadToNekoweb = async () => {
   console.log(`Destino: ${site.domain} (${site.title})`);
 
   try {
+    // NOTE: Recuerdo que cuando use deploy2nekoweb antes y algo había fallado, el script borro toda la pagina correctamente
+    // pero no pudo finalizar la subida por el mismo error que salto, creo que esto puede recrear esa misma situación, sorry :(
+    if (cleanInstall) {
+      console.log(`Clean install enabled. Deleting all existing content from ${D2N_NW_DOMAIN}...`);
+      await neko.deleteFile(D2N_NW_DOMAIN!);
+      console.log(`Deleted!`);
+    }
+
     console.log("Uploading website to Nekoweb...");
 
     const zipPath = await zipDirectory();

@@ -87,6 +87,15 @@ export default class NekowebAPI {
   }
 
   /**
+   * Elimina un archivo o una carpeta del sitio en Nekoweb.
+   * @param path Ruta remota que se quiere eliminar.
+   */
+  async deleteFile(path: string): Promise<void> {
+    const query = new URLSearchParams({ path });
+    await this.request<null>(`/files?${query}`, { method: 'DELETE' });
+  }
+
+  /**
    * Abre una sesión temporal que permite cargar partes de un archivo y enviarlo.
    * @returns ID que debe acompañar todas las partes de esta carga.
    */

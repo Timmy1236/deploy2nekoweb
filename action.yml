@@ -15,6 +15,10 @@ inputs:
   directory:
     description: 'The directory you would like to deploy.'
     required: true
+  clean-install:
+    description: 'Delete all existing files and folders on the Nekoweb site before deploying.'
+    required: false
+    default: 'false'
 
 runs:
   using: 'composite'
@@ -37,3 +41,4 @@ runs:
         D2N_NW_API_KEY: ${{ inputs.nekoweb-api-key }}
         D2N_NW_DOMAIN: ${{ inputs.nekoweb-domain }}
         D2N_DIRECTORY: ${{ inputs.directory }}
+        D2N_CLEAN_INSTALL: ${{ inputs.clean-install }}
