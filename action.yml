@@ -23,23 +23,24 @@ inputs:
 runs:
   using: 'composite'
   steps:
-    - name: Download deployment script
-      run: |
-        git clone --depth 1 https://github.com/Timmy1236/deploy2nekoweb.git
-      shell: bash
-
     - name: Setup bun
       uses: oven-sh/setup-bun@v2
       with:
         bun-version: 1.5.0
 
-    - run: |
-        cd deploy2nekoweb
-        bun install
-        cd ../
-        bun run ./deploy2nekoweb/index.ts
+    - name: Install action dependencies
+      run: bun install
       shell: bash
+      working-directory: ${{ github.action_path }}
       env:
+        ACTION_PATH: ${{ github.action_path }}
+
+    - name: Run deployment script
+      run: bun run "$ACTION_PATH/index.ts"
+      shell: bash
+      working-directory: ${{ github.workspace }}
+      env:
+        ACTION_PATH: ${{ github.action_path }}
         D2N_NW_API_KEY: ${{ inputs.nekoweb-api-key }}
         D2N_NW_DOMAIN: ${{ inputs.nekoweb-domain }}
         D2N_DIRECTORY: ${{ inputs.directory }}
