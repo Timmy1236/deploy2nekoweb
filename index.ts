@@ -10,10 +10,10 @@ let {
   D2N_NW_API_KEY,
   D2N_NW_DOMAIN,
   D2N_DIRECTORY,
-  D2N_CLEAN_INSTALL,
+  D2N_CLEAN_DEPLOY,
 } = process.env;
 
-const cleanInstall = D2N_CLEAN_INSTALL?.trim().toLowerCase() === 'true'; // No soportan types. good.
+const cleanInstall = D2N_CLEAN_DEPLOY?.trim().toLowerCase() === 'true'; // No soportan types. good.
 
 /**
  * Valida las opciones obligatorias.

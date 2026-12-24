@@ -1,27 +1,27 @@
-name: 'deploy2nekoweb'
-description: 'The definitive GitHub action for deploying your site to nekoweb!!!'
+name: "deploy2nekoweb"
+description: "The definitive GitHub action for deploying your site to nekoweb!!!"
 
 branding:
-  icon: 'send'
-  color: 'blue'
+  icon: "send"
+  color: "blue"
 
 inputs:
   nekoweb-api-key:
-    description: 'Your nekoweb API key.'
+    description: "Your nekoweb API key."
     required: true
   nekoweb-domain:
-    description: 'The nekoweb domain to deploy to.'
+    description: "The nekoweb domain to deploy to."
     required: true
   directory:
-    description: 'The directory you would like to deploy.'
+    description: "The directory you would like to deploy."
     required: true
-  clean-install:
-    description: 'Delete all existing files and folders on the Nekoweb site before deploying.'
+  clean-deploy:
+    description: "Delete all existing files and folders on the Nekoweb site before deploying."
     required: false
-    default: 'false'
+    default: "false"
 
 runs:
-  using: 'composite'
+  using: "composite"
   steps:
     - name: Setup bun
       uses: oven-sh/setup-bun@v2
@@ -44,4 +44,4 @@ runs:
         D2N_NW_API_KEY: ${{ inputs.nekoweb-api-key }}
         D2N_NW_DOMAIN: ${{ inputs.nekoweb-domain }}
         D2N_DIRECTORY: ${{ inputs.directory }}
-        D2N_CLEAN_INSTALL: ${{ inputs.clean-install }}
+        D2N_CLEAN_DEPLOY: ${{ inputs.clean-clean-deploy }}

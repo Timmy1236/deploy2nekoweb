@@ -1,5 +1,5 @@
 > [!NOTE]
-> This is a fork of the [original project](https://github.com/indiefellas/deploy2nekoweb). I created it to update it to the latest version of the Nekoweb API for my own personal website.
+> This is a fork of the [original project](https://github.com/indiefellas/deploy2nekoweb). I created it to update it to the latest version of the Nekoweb API for my personal website.
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/Timmy1236/deploy2nekoweb/refs/heads/main/assets/d2nekoweb.webp" width="700">
@@ -34,7 +34,7 @@ jobs:
           nekoweb-api-key: ${{ secrets.NEKOWEB_API_KEY }}
           nekoweb-domain: "yoursite.nekoweb.org"
           directory: "public"
-          clean-install: "false"
+          clean-deploy: "false"
 ```
 
 # Config
@@ -45,4 +45,4 @@ jobs:
 `nekoweb-api-key` - The [API key](https://nekoweb.org/api) from your Nekoweb account.<br/>
 `nekoweb-domain` - The nekoweb site you will deploy to. (ex: my-site.nekoweb.org / my-site.com)<br/>
 `directory` - The directory in your repository that will be deployed to Nekoweb.<br/>
-`clean-install` - If you want to delete all the files on Nekoweb before uploading the new ones.
+`clean-deploy` - If you want to delete all the files on Nekoweb before uploading the new ones.
